@@ -19,6 +19,7 @@
     --shadow-lg:0 8px 24px rgba(9,30,66,.25);
     --header:#0747a6;
     --col-bg:#f4f5f7;
+    --ask-bg:#ffe380; --ask-bg-strong:#ffc400; --ask-text:#172b4d;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -30,6 +31,7 @@
       --shadow-lg:0 12px 32px rgba(0,0,0,.6);
       --header:#0c2d5c;
       --col-bg:#22272b;
+      --ask-bg:#ffc400; --ask-bg-strong:#ffe380; --ask-text:#172b4d;
     }
   }
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -38,12 +40,8 @@
   .topbar .grid{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;font-size:18px;opacity:.95}
   .logo{font-weight:800;letter-spacing:-.02em;font-size:19px;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .logo span{background:#fff;color:#0747a6;font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.06em}
-  .topnav{display:flex;gap:2px;margin-left:6px}
-  .topnav button{background:transparent;border:0;color:#deebff;font-size:13.5px;padding:7px 10px;border-radius:6px;cursor:pointer}
-  .topnav button.active,.topnav button:hover{background:rgba(255,255,255,.16);color:#fff}
   .topsearch{margin-left:auto;display:flex;align-items:center;gap:10px}
   .avatar{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:0 0 auto;border:2px solid rgba(255,255,255,.35)}
-  @media(max-width:720px){.topnav{display:none}}
   .wrap{max-width:1440px;margin:0 auto;padding:18px 16px 28px}
   .crumbs{font-size:12.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .proj{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
@@ -98,13 +96,18 @@
   .move-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .move-row button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:8px 11px;font-size:13px;font-weight:600;cursor:pointer}
   .move-row button.current{background:var(--blue);color:#fff;border-color:var(--blue)}
-  .comment{display:flex;gap:9px;padding:10px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.55}
-  .comment .avatar{width:28px;height:28px}
-  .comment small{color:var(--muted);display:block}
   .tabs{display:flex;gap:2px;margin-top:18px;border-bottom:2px solid var(--border)}
   .tabs button{background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
   .tabs button.active{color:var(--blue);border-bottom-color:var(--blue)}
   .tabs button:hover{color:var(--text)}
+  .tabs #tabDisc{background:var(--ask-bg);color:var(--ask-text);font-weight:700;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px}
+  .tabs #tabDisc:hover{color:var(--ask-text);background:var(--ask-bg-strong)}
+  .tabs #tabDisc.active{color:var(--ask-text);background:var(--ask-bg-strong);border-bottom-color:#b7791f}
+  .ask-pointer{display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:10px;background:var(--ask-bg);color:var(--ask-text);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;animation:ask-nudge 1.6s ease-in-out infinite}
+  .ask-pointer .arr{font-size:13px;line-height:1}
+  @keyframes ask-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+  @media (prefers-reduced-motion: reduce){.ask-pointer{animation:none}}
+  @media(max-width:480px){.ask-pointer{font-size:11px;margin-left:6px;padding:3px 7px}}
   .banner{display:flex;align-items:center;gap:10px;background:var(--blue-soft);border:1px solid var(--border);border-radius:8px;padding:9px 14px;margin-top:14px;font-size:13.5px;line-height:1.45}
   .banner svg{flex:0 0 auto;color:var(--blue)}
   .banner .msg{transition:opacity .4s ease}
@@ -142,11 +145,6 @@
 <header class="topbar">
   <div class="grid" aria-hidden="true">▦</div>
   <div class="logo">Jira <span>BORINGDAD</span></div>
-  <nav class="topnav" aria-label="Jira">
-    <button type="button">Your work</button>
-    <button type="button" class="active">Projects</button>
-    <button type="button">Dashboards</button>
-  </nav>
   <div class="topsearch">
     <span class="avatar" style="background:#d32f2f" title="Ryan Furton">RF</span>
   </div>
@@ -173,6 +171,7 @@
   <div class="tabs" role="tablist" aria-label="Board views">
     <button type="button" id="tabBoard" class="active" role="tab" aria-selected="true">Board</button>
     <button type="button" id="tabDisc" role="tab" aria-selected="false">#ask-management</button>
+    <span class="ask-pointer" aria-hidden="true"><span class="arr">&#8592;</span> Questions? Ask here</span>
   </div>
 
   <div id="boardView">
@@ -232,8 +231,6 @@
         <p id="modalLink"></p>
         <h4>Acceptance criteria</h4>
         <ul id="modalCriteria"></ul>
-        <h4>Activity</h4>
-        <div id="modalComments"></div>
       </div>
       <aside>
         <h4>Details</h4>
@@ -272,38 +269,31 @@ var TICKETS = [
   { key:'RYAN-1', title:'Philips Norelco Multigroom 9000', spec:'All-in-one trimmer, the trimmer on the list.', status:'tobuy',
     url:'https://www.usa.philips.com/c-m-pe/multigroomers/all-in-one-trimmer-9000-series',
     desc:'The Philips Norelco Multigroom 9000 trimmer. One tool, done. This is the grooming ticket and the closest thing on this board to an actual need.',
-    criteria:['Philips Norelco Multigroom 9000 (not a substitute model)','New / sealed is fine, no resale hunt needed'], kv:[['Size / fit','n/a'],['Color','As listed']],
-    comments:[['JF','Mom','Dec 5','Ryan, we need a list from you!!! Delivered. This is item one.']] },
+    criteria:['Philips Norelco Multigroom 9000 (not a substitute model)','New / sealed is fine, no resale hunt needed'], kv:[['Size / fit','n/a'],['Color','As listed']] },
   { key:'RYAN-2', title:'Quarter zip sweater', spec:'Size XL', status:'tobuy',
     url:'https://www.untuckit.com/products/belguardo-w-suede-black',
     desc:'Quarter zip sweater, size XL. Clean, simple, goes with everything.',
-    criteria:['Size: XL','Quarter zip style'], kv:[['Size / fit','XL'],['Color','Any']],
-    comments:[['BF','Dad','Dec 5','Forwarding lists counts as participation.']] },
+    criteria:['Size: XL','Quarter zip style'], kv:[['Size / fit','XL'],['Color','Any']] },
   { key:'RYAN-3', title:'Gym tee', spec:'Size XL • Cheap & comfy is the brief', status:'tobuy',
     url:'https://www.kohls.com/product/prd-3591143/mens-under-armour-tech-tee.jsp?skuid=80983773',
     desc:'A gym tee, size XL. Ryan is training 3-4x a week now, so tees are a consumable, not a luxury. Cheap and comfy beats fancy.',
-    criteria:['Size: XL','Comfortable for training, no stiff fashion tee'], kv:[['Size / fit','XL'],['Color','Any']],
-    comments:[['RF','Ryan','Dec 6','Cheap, comfy gym clothes over anything precious. It will get sweated in immediately.']] },
+    criteria:['Size: XL','Comfortable for training, no stiff fashion tee'], kv:[['Size / fit','XL'],['Color','Any']] },
   { key:'RYAN-4', title:'Gym shorts', spec:'Any color', status:'tobuy',
     url:'https://www.target.com/s/mens+gym',
     desc:'Gym shorts. Same logic as the tee: rotation gear for regular sessions, bought to be used hard.',
-    criteria:['Training-friendly fit'], kv:[['Size / fit','n/a'],['Color','Any']],
-    comments:[['RF','Ryan','Dec 6','Pairs with RYAN-3. Together they are one gym outfit and zero decisions.']] },
+    criteria:['Training-friendly fit'], kv:[['Size / fit','n/a'],['Color','Any']] },
   { key:'RYAN-5', title:'Crocs InMotion Pacer sneakers', spec:'Black/Atmosphere (white bottom) • Size 11 • The croccers', status:'tobuy',
     url:'https://www.crocs.com/p/mens-inmotion-literide-pacer/210831.html?cid=0OC&adid=instagram_social_US_shoppable_210831_0OC',
     desc:'Crocs Men\u2019s InMotion Pacer Sneakers in Black/Atmosphere, the white bottom ones, size 11, straight off crocs.com. Ryan likes these, will live in them, and specifically does not want a resale-shoe treasure hunt.',
-    criteria:['Crocs InMotion Pacer, men\u2019s','Color: Black/Atmosphere (white bottom)','Size: 11','Buy new, no resale / no slides substitute'], kv:[['Size / fit','11'],['Color','Black/Atmosphere (white bottom)']],
-    comments:[['JK','Jack','Dec 6','Footwear sizing is always a boss fight.']] },
+    criteria:['Crocs InMotion Pacer, men\u2019s','Color: Black/Atmosphere (white bottom)','Size: 11','Buy new, no resale / no slides substitute'], kv:[['Size / fit','11'],['Color','Black/Atmosphere (white bottom)']] },
   { key:'RYAN-6', title:'Steam gift card', spec:'Any amount • Digital, zero waste, it will get burned', status:'tobuy',
     url:'https://store.steampowered.com/digitalgiftcards/selectgiftcard',
     desc:'A Steam gift card, any amount. Digital, instant, and guaranteed to be spent, the safest ticket on the board if every other ticket gets claimed.',
-    criteria:['Steam gift card (physical or digital)','Any amount, giver\u2019s choice'], kv:[['Size / fit','Any amount'],['Color','Digital']],
-    comments:[['RF','Ryan','Dec 6','Added late by request. Will burn eventually, zero waste.']] },
+    criteria:['Steam gift card (physical or digital)','Any amount, giver\u2019s choice'], kv:[['Size / fit','Any amount'],['Color','Digital']] },
   { key:'RYAN-7', title:'ChatGPT gift card', spec:'$15-$250 • Redeems for ChatGPT Plus on the web', status:'tobuy',
     url:'https://www.bestbuy.com/product/openai-chatgpt-50-gift-card-digital/JJG34P73VQ/sku/6688128?utm_source=meta&utm_medium=feed&fs=tov607',
     desc:'A ChatGPT gift card, the new askable AI gift. Cards run $15 to $250, are sold at Best Buy or in ChatGPT settings, and redeem at chatgpt.com/redeem toward Plus on the web.',
-    criteria:['ChatGPT gift card','Any amount in the $15-$250 range','Redeemable on the web for Plus'], kv:[['Size / fit','$15-$250'],['Color','Digital']],
-    comments:[['RF','Ryan','Dec 6','The subscription Ryan would not splurge on himself, exactly what gift cards are for.']] }
+    criteria:['ChatGPT gift card','Any amount in the $15-$250 range','Redeemable on the web for Plus'], kv:[['Size / fit','$15-$250'],['Color','Digital']] }
 ];
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyP7mAtOIGEVsbzxexzAJq_aoZOgfW1vEzjT1qhR1JQuGWf4XKjf08zfY_oEolr6ZVNoA/exec';
 var TITLE_TO_ID = {}; COLUMNS.forEach(function(c){ TITLE_TO_ID[c.title]=c.id; });
@@ -392,7 +382,6 @@ function openModal(key){
   if(selected.url){ ml.innerHTML='<a href="'+selected.url+'" target="_blank" rel="noopener">Example link ↗</a>'; } else { ml.textContent='None'; }
   document.getElementById('modalCriteria').innerHTML=selected.criteria.map(function(c){return '<li>'+c+'</li>';}).join('');
   document.getElementById('modalKv').innerHTML=selected.kv.map(function(r){return '<div><b>'+r[0]+'</b> '+r[1]+'</div>';}).join('')+'<div><b>Status</b> '+col.title+'</div>'+(claimedBy[key]?'<div><b>Claimed by</b> '+esc(claimedBy[key])+'</div>':'')+'<div><b>Reporter</b> Ryan Furton</div>';
-  document.getElementById('modalComments').innerHTML=selected.comments.map(function(c){return '<div class="comment"><span class="avatar" style="background:#42526e">'+c[0]+'</span><div><strong>'+c[1]+'</strong> <small>'+c[2]+'</small>'+c[3]+'</div></div>';}).join('');
   var mr=document.getElementById('moveRow'); mr.innerHTML='';
   COLUMNS.forEach(function(c){
     var btn=document.createElement('button'); btn.type='button'; btn.textContent=(c.id==='claimed'?'Claim it':c.title); if(c.id===state[key]) btn.className='current';
