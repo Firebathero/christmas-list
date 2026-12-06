@@ -108,8 +108,28 @@
   .tabs #tabGame{background:#00875a;color:#fff;font-weight:800;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   .tabs #tabGame:hover{color:#fff;background:#006644}
   .tabs #tabGame.active{color:#fff;background:#006644;border-bottom-color:#004d33}
+  .promo{margin-top:12px;background:#00875a;color:#fff;border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow-lg)}
+  .promo-copy{flex:1;min-width:0}
+  .promo-head{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+  .promo-sub{font-size:13.5px;line-height:1.5;margin-top:4px;opacity:.95}
+  .promo-btn{flex:0 0 auto;background:#fff;color:#006644;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
+  .promo-btn:hover{background:#e3fcef}
+  @media(max-width:640px){.promo{flex-direction:column;align-items:stretch;text-align:left}.promo-btn{width:100%;text-align:center}}
+  .host-panel,.invite-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px;margin:0 0 14px;text-align:left}
+  .host-panel{border:2px solid #00875a}
+  .host-panel h3,.invite-panel h3{margin:0 0 6px;font-size:15px;line-height:1.3}
+  .host-panel p,.invite-panel p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .host-row,.invite-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .host-row .txt,.invite-row .txt{flex:1;min-width:180px}
+  .green-btn{background:#00875a;color:#fff;border:1px solid #00875a;border-radius:6px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .green-btn:hover{background:#006644}
+  .ghost-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .invite-rows{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .invite-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px}
+  .invite-row .name-in{width:130px;flex:0 1 130px}
+  .invite-row .link-in{flex:1;min-width:200px}
   .game-view{margin-top:16px}
-  .game-payout{font-size:14px;line-height:1.5;color:var(--text);margin:0 0 10px}
+  .game-payout{font-size:15px;line-height:1.5;color:var(--text);margin:0 0 10px;font-weight:700}
   .game-top{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px}
   .game-open{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
   #village{display:block;background:var(--surface);box-shadow:var(--shadow)}
@@ -203,6 +223,14 @@
     <div class="kpi">Wrapped: <strong id="kpiWrapped">0/7</strong></div>
   </div>
 
+  <section class="promo" aria-label="ChristmasScape promotion">
+    <div class="promo-copy">
+      <div class="promo-head">New: ChristmasScape, the family game</div>
+      <div class="promo-sub">$1 for every million XP you have by Christmas Day, paid by Ryan. Your village keeps working while you are away.</div>
+    </div>
+    <button type="button" class="promo-btn" id="promoPlay">Play now</button>
+  </section>
+
   <div class="progress-wrap">
     <span id="progressLabel">0 of 7 wrapped</span>
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -231,8 +259,29 @@
 
   <div id="gameView" class="game-view" hidden>
     <p class="game-payout">ChristmasScape pays out: $1 for every million XP you have by Christmas Day, paid by Ryan.</p>
+
+    <section class="host-panel" aria-label="Start testing as Ryan">
+      <h3>Host test: log in and start your character now</h3>
+      <p>Paste your own personal invite link below and start immediately, or skip it and start on the game's title screen. Either way the game loads right here, no extra sign up.</p>
+      <div class="host-row">
+        <input id="ryanInvite" class="txt" type="url" placeholder="Paste your personal invite link here" autocomplete="off" aria-label="Your personal invite link" />
+        <button type="button" id="ryanStart" class="green-btn">Start my character now</button>
+        <button type="button" id="ryanQuick" class="ghost-btn">Start without a link</button>
+      </div>
+    </section>
+
+    <section class="invite-panel" aria-label="Distribute invite links">
+      <h3>Distribute everyone's invite link</h3>
+      <p>Each person's link is their login and their character. Send it privately, one person at a time, never on the board. Paste a link next to a name, then copy the ready to send message or open the link to check it.</p>
+      <div class="invite-rows" id="inviteRows"></div>
+      <div class="invite-actions" style="margin-top:10px">
+        <button type="button" id="addInviteRow" class="ghost-btn">+ Add a person</button>
+        <button type="button" id="copyAllInvites" class="ghost-btn">Copy all filled invites</button>
+      </div>
+    </section>
+
     <div class="game-top">
-      <a class="game-open" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/" target="_blank" rel="noopener">Open full screen &#8599;</a>
+      <a class="game-open" id="gameOpenLink" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/" target="_blank" rel="noopener">Open full screen &#8599;</a>
     </div>
     <iframe
       id="village"
@@ -589,6 +638,80 @@ function showTab(which){
 document.getElementById('tabBoard').addEventListener('click', function(){ showTab('board'); });
 document.getElementById('tabDisc').addEventListener('click', function(){ showTab('disc'); });
 document.getElementById('tabGame').addEventListener('click', function(){ showTab('game'); });
+var promoBtn = document.getElementById('promoPlay');
+if (promoBtn) promoBtn.addEventListener('click', function(){ showTab('game'); var f=document.getElementById('village'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); });
+
+/* Host test login + invite distribution (in-memory only, nothing is posted from this page) */
+var GAME_URL = 'https://christmasscape-furton-2026.ryanfurton.chatgpt.site/';
+function loadGameUrl(url){
+  gameLoaded = true;
+  var frame = document.getElementById('village');
+  var target = (url && /^https?:\/\//i.test(url)) ? url : GAME_URL;
+  if (frame) frame.setAttribute('src', target);
+  var openLink = document.getElementById('gameOpenLink');
+  if (openLink) openLink.setAttribute('href', target);
+  if (frame) setTimeout(function(){ frame.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+}
+function copyText(text, doneMsg){
+  function done(){ toast(doneMsg || 'Copied. Ready to send.'); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+}
+function inviteMessage(name, link){
+  var who = name ? name : 'there';
+  return 'Hi ' + who + ' - here is your personal ChristmasScape invite: ' + link + '  Tap it to enter the village and start your character. It saves automatically, your village keeps working while you are away, and you use this same link to get back in on this device. Keep it private, it is your login. Prize: $1 for every million XP you have by Christmas Day, paid by Ryan. The game is the third tab on the Christmas list board too.';
+}
+var ryanStartBtn = document.getElementById('ryanStart');
+if (ryanStartBtn) ryanStartBtn.addEventListener('click', function(){
+  var v = document.getElementById('ryanInvite').value.replace(/^\s+|\s+$/g,'');
+  if (v && !/^https?:\/\//i.test(v)){ toast('That does not look like a link. Paste the full invite link.'); return; }
+  loadGameUrl(v || GAME_URL);
+  toast(v ? 'Loading your character...' : 'Loading ChristmasScape...');
+});
+var ryanQuickBtn = document.getElementById('ryanQuick');
+if (ryanQuickBtn) ryanQuickBtn.addEventListener('click', function(){ loadGameUrl(GAME_URL); toast('Loading ChristmasScape...'); });
+var ryanInviteInput = document.getElementById('ryanInvite');
+if (ryanInviteInput) ryanInviteInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); ryanStartBtn.click(); } });
+
+function addInviteRow(name){
+  var rows = document.getElementById('inviteRows'); if(!rows) return;
+  var row = document.createElement('div'); row.className='invite-row';
+  var nameIn = document.createElement('input'); nameIn.type='text'; nameIn.className='txt name-in'; nameIn.placeholder='Name'; nameIn.value=name||''; nameIn.setAttribute('aria-label','Person name');
+  var linkIn = document.createElement('input'); linkIn.type='url'; linkIn.className='txt link-in'; linkIn.placeholder='Paste their personal invite link'; linkIn.setAttribute('aria-label','Invite link');
+  var copyBtn = document.createElement('button'); copyBtn.type='button'; copyBtn.className='green-btn'; copyBtn.textContent='Copy invite message';
+  var openBtn = document.createElement('button'); openBtn.type='button'; openBtn.className='ghost-btn'; openBtn.textContent='Open link';
+  copyBtn.addEventListener('click', function(){
+    var n = nameIn.value.replace(/^\s+|\s+$/g,''); var l = linkIn.value.replace(/^\s+|\s+$/g,'');
+    if(!l){ toast('Paste ' + (n ? n + "'s" : 'their') + ' invite link first.'); linkIn.focus(); return; }
+    copyText(inviteMessage(n, l), 'Invite for ' + (n || 'them') + ' copied. Paste it in a private text or email.');
+  });
+  openBtn.addEventListener('click', function(){
+    var l = linkIn.value.replace(/^\s+|\s+$/g,'');
+    if(!l){ toast('Paste an invite link first.'); linkIn.focus(); return; }
+    window.open(l, '_blank', 'noopener');
+  });
+  row.appendChild(nameIn); row.appendChild(linkIn); row.appendChild(copyBtn); row.appendChild(openBtn);
+  rows.appendChild(row);
+}
+['Mom','Dad','Jack','Megan','Allie','Sean'].forEach(function(n){ addInviteRow(n); });
+var addRowBtn = document.getElementById('addInviteRow');
+if (addRowBtn) addRowBtn.addEventListener('click', function(){ addInviteRow(''); var inputs=document.querySelectorAll('#inviteRows .invite-row:last-child .name-in'); if(inputs.length) inputs[0].focus(); });
+var copyAllBtn = document.getElementById('copyAllInvites');
+if (copyAllBtn) copyAllBtn.addEventListener('click', function(){
+  var lines = [];
+  document.querySelectorAll('#inviteRows .invite-row').forEach(function(row){
+    var n = row.querySelector('.name-in').value.replace(/^\s+|\s+$/g,'');
+    var l = row.querySelector('.link-in').value.replace(/^\s+|\s+$/g,'');
+    if(l) lines.push((n ? n + ': ' : '') + l);
+  });
+  if(!lines.length){ toast('Paste at least one invite link first.'); return; }
+  copyText(lines.join('\n'), lines.length + ' invite link(s) copied.');
+});
 
 /* #ask-management discussion */
 function fmtTime(iso){
