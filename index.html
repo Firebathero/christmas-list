@@ -20,6 +20,7 @@
     --header:#0747a6;
     --col-bg:#f4f5f7;
     --ask-bg:#ffe380; --ask-bg-strong:#ffc400; --ask-text:#172b4d;
+    --game-bg:#e3fcef; --game-bg-strong:#c8f0da; --game-text:#0b4f2e; --game-accent:#00875a;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -32,6 +33,7 @@
       --header:#0c2d5c;
       --col-bg:#22272b;
       --ask-bg:#ffc400; --ask-bg-strong:#ffe380; --ask-text:#172b4d;
+      --game-bg:#123524; --game-bg-strong:#164b35; --game-text:#a7f0c5; --game-accent:#4bce97;
     }
   }
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -103,6 +105,14 @@
   .tabs #tabDisc{background:var(--ask-bg);color:var(--ask-text);font-weight:700;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px}
   .tabs #tabDisc:hover{color:var(--ask-text);background:var(--ask-bg-strong)}
   .tabs #tabDisc.active{color:var(--ask-text);background:var(--ask-bg-strong);border-bottom-color:#b7791f}
+  .tabs #tabGame{background:var(--game-bg);color:var(--game-text);font-weight:700;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px}
+  .tabs #tabGame:hover{color:var(--game-text);background:var(--game-bg-strong)}
+  .tabs #tabGame.active{color:var(--game-text);background:var(--game-bg-strong);border-bottom-color:var(--game-accent)}
+  .game-view{margin-top:16px}
+  .game-top{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px}
+  .game-open{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+  #village{display:block;background:var(--surface);box-shadow:var(--shadow)}
+  @media(max-width:700px){#village{height:80vh !important;min-height:520px}.tabs{flex-wrap:wrap}.game-top{justify-content:flex-start}}
   .ask-pointer{display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:10px;background:var(--ask-bg);color:var(--ask-text);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;animation:ask-nudge 1.6s ease-in-out infinite}
   .ask-pointer .arr{font-size:13px;line-height:1}
   @keyframes ask-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
@@ -173,6 +183,7 @@
   <div class="tabs" role="tablist" aria-label="Board views">
     <button type="button" id="tabBoard" class="active" role="tab" aria-selected="true">Board</button>
     <button type="button" id="tabDisc" role="tab" aria-selected="false">#ask-management</button>
+    <button type="button" id="tabGame" role="tab" aria-selected="false">ChristmasScape</button>
     <span class="ask-pointer" aria-hidden="true"><span class="arr">&#8592;</span> Questions? Ask here</span>
   </div>
 
@@ -213,6 +224,20 @@
       </div>
       <div id="msgList" class="msg-list" aria-live="polite"></div>
     </div>
+  </div>
+
+  <div id="gameView" class="game-view" hidden>
+    <div class="game-top">
+      <a class="game-open" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/" target="_blank" rel="noopener">Open full screen &#8599;</a>
+    </div>
+    <iframe
+      id="village"
+      title="ChristmasScape"
+      data-src="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/"
+      style="width:100%;height:1050px;border:0;border-radius:10px;"
+      allow="clipboard-write"
+      referrerpolicy="no-referrer">
+    </iframe>
   </div>
 </div>
 
@@ -533,18 +558,32 @@ function saveName(n){ try { localStorage.setItem('boringdad-name', n); } catch(e
 
 /* Tabs */
 var discLoaded = false;
+var gameLoaded = false;
 function showTab(which){
   var isBoard = which === 'board';
+  var isDisc = which === 'disc';
+  var isGame = which === 'game';
   document.getElementById('boardView').hidden = !isBoard;
-  document.getElementById('discView').hidden = isBoard;
+  document.getElementById('discView').hidden = !isDisc;
+  document.getElementById('gameView').hidden = !isGame;
   document.getElementById('tabBoard').classList.toggle('active', isBoard);
-  document.getElementById('tabDisc').classList.toggle('active', !isBoard);
+  document.getElementById('tabDisc').classList.toggle('active', isDisc);
+  document.getElementById('tabGame').classList.toggle('active', isGame);
   document.getElementById('tabBoard').setAttribute('aria-selected', isBoard ? 'true' : 'false');
-  document.getElementById('tabDisc').setAttribute('aria-selected', isBoard ? 'false' : 'true');
-  if (!isBoard && !discLoaded){ discLoaded = true; loadMessages(); }
+  document.getElementById('tabDisc').setAttribute('aria-selected', isDisc ? 'true' : 'false');
+  document.getElementById('tabGame').setAttribute('aria-selected', isGame ? 'true' : 'false');
+  if (isDisc && !discLoaded){ discLoaded = true; loadMessages(); }
+  if (isGame && !gameLoaded){
+    gameLoaded = true;
+    var frame = document.getElementById('village');
+    if (frame && !frame.getAttribute('src')){
+      frame.setAttribute('src', frame.getAttribute('data-src') || 'https://christmasscape-furton-2026.ryanfurton.chatgpt.site/');
+    }
+  }
 }
 document.getElementById('tabBoard').addEventListener('click', function(){ showTab('board'); });
 document.getElementById('tabDisc').addEventListener('click', function(){ showTab('disc'); });
+document.getElementById('tabGame').addEventListener('click', function(){ showTab('game'); });
 
 /* #ask-management discussion */
 function fmtTime(iso){
