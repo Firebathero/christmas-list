@@ -101,6 +101,39 @@
   .comment{display:flex;gap:9px;padding:10px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.55}
   .comment .avatar{width:28px;height:28px}
   .comment small{color:var(--muted);display:block}
+  .tabs{display:flex;gap:2px;margin-top:18px;border-bottom:2px solid var(--border)}
+  .tabs button{background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .tabs button.active{color:var(--blue);border-bottom-color:var(--blue)}
+  .tabs button:hover{color:var(--text)}
+  .banner{display:flex;align-items:center;gap:10px;background:var(--blue-soft);border:1px solid var(--border);border-radius:8px;padding:9px 14px;margin-top:14px;font-size:13.5px;line-height:1.45}
+  .banner svg{flex:0 0 auto;color:var(--blue)}
+  .banner .msg{transition:opacity .4s ease}
+  .banner .msg.fading{opacity:0}
+  @media (prefers-reduced-motion: reduce){.banner .msg{transition:none}}
+  .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:8px 14px;font-size:13px;color:var(--muted)}
+  .kpi strong{color:var(--text);font-size:14px}
+  .disc{margin-top:16px;max-width:760px}
+  .disc-form{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px}
+  .txt{padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:14px;font-family:inherit}
+  .disc-form .txt{width:100%}
+  .disc-post-row{display:flex;gap:8px;margin-top:10px}
+  .disc-post-row .txt{flex:1;min-width:0}
+  .primary-btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;flex:0 0 auto}
+  .disc-helper{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  .msg-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .msg-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:12px 14px}
+  .msg-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .msg-name{font-weight:700;font-size:13.5px}
+  .msg-time{color:var(--faint);font-size:12px}
+  .msg-text{font-size:14px;line-height:1.55;margin-top:4px;white-space:pre-wrap;overflow-wrap:break-word}
+  .reply-btn{background:none;border:0;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:5px 0 0;font-family:inherit}
+  .replies{margin:10px 0 2px 18px;display:flex;flex-direction:column;gap:8px}
+  .replies .msg-item{background:var(--bg);box-shadow:none}
+  .reply-box{display:none;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .reply-box.open{display:flex}
+  .reply-box .txt{flex:1;min-width:180px}
+  .msg-empty{border:1.5px dashed var(--border);border-radius:8px;color:var(--faint);font-size:13px;text-align:center;padding:20px 12px;line-height:1.5}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#172b4d;color:#fff;padding:10px 14px;border-radius:8px;font-size:13.5px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -137,6 +170,24 @@
     </figure>
   </div>
 
+  <div class="tabs" role="tablist" aria-label="Board views">
+    <button type="button" id="tabBoard" class="active" role="tab" aria-selected="true">Board</button>
+    <button type="button" id="tabDisc" role="tab" aria-selected="false">#ask-management</button>
+  </div>
+
+  <div id="boardView">
+  <div class="banner" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+    <span class="msg" id="bannerText"></span>
+  </div>
+
+  <div class="kpis" aria-label="Progress summary">
+    <div class="kpi">Days until Christmas: <strong id="kpiDays">0</strong></div>
+    <div class="kpi">Assigned: <strong id="kpiAssigned">0/7</strong></div>
+    <div class="kpi">Purchased: <strong id="kpiPurchased">0/7</strong></div>
+    <div class="kpi">Wrapped: <strong id="kpiWrapped">0/7</strong></div>
+  </div>
+
   <div class="progress-wrap">
     <span id="progressLabel">0 of 7 wrapped</span>
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -146,6 +197,21 @@
 
   <div class="foot-note">
     <p><strong>How claiming works:</strong> Open a ticket and hit <strong>Claim it</strong>, or drag it to <strong>Claimed</strong>. Bought it? Move it to <strong>Purchased</strong>. Done wrapping? <strong>Wrapped</strong>. Ryan tears it open on the day? <strong>Opened</strong>, that's Done. Claims save, and everyone who opens this link sees the same board, so once a ticket is claimed it is claimed for real. No double buys.</p>
+  </div>
+  </div>
+
+  <div id="discView" hidden>
+    <div class="disc">
+      <div class="disc-form">
+        <input id="discName" class="txt" type="text" placeholder="Your name" autocomplete="off" aria-label="Your name" />
+        <div class="disc-post-row">
+          <input id="discText" class="txt" type="text" placeholder="What have you tried so far?" autocomplete="off" aria-label="Your message" />
+          <button type="button" id="discPost" class="primary-btn">Post</button>
+        </div>
+        <p class="disc-helper">Management will respond as bandwidth permits.</p>
+      </div>
+      <div id="msgList" class="msg-list" aria-live="polite"></div>
+    </div>
   </div>
 </div>
 
@@ -255,7 +321,7 @@ function moveTicket(key,colId,fromModal){
   var name=claimedBy[key]||'';
   if(colId==='claimed' && !name){
     pendingMove={key:key,colId:colId,fromModal:!!fromModal};
-    var input=document.getElementById('nameInput'); input.value='';
+    var input=document.getElementById('nameInput'); input.value=savedName();
     document.getElementById('nameOverlay').classList.add('open');
     setTimeout(function(){ input.focus(); },0);
     return true;
@@ -312,6 +378,7 @@ function render(){
   var wrapped=TICKETS.filter(function(t){return state[t.key]==='wrapped';}).length;
   document.getElementById('progressBar').style.width=Math.round(wrapped/TICKETS.length*100)+'%';
   document.getElementById('progressLabel').textContent=wrapped+' of '+TICKETS.length+' wrapped';
+  updateKpis();
 }
 function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},2200); }
 function openModal(key){
@@ -340,6 +407,7 @@ function closeNameDialog(){ document.getElementById('nameOverlay').classList.rem
 document.getElementById('confirmName').addEventListener('click',function(){
   if(!pendingMove) return;
   var name=document.getElementById('nameInput').value.replace(/^\s+|\s+$/g,'');
+  if(name) saveName(name);
   var pm=pendingMove; pendingMove=null;
   document.getElementById('nameOverlay').classList.remove('open');
   finishMove(pm.key,pm.colId,name,pm.fromModal);
@@ -349,6 +417,160 @@ document.getElementById('closeName').addEventListener('click',closeNameDialog);
 document.getElementById('nameOverlay').addEventListener('click',function(e){ if(e.target===this) closeNameDialog(); });
 document.getElementById('nameInput').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('confirmName').click(); } });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ document.getElementById('overlay').classList.remove('open'); closeNameDialog(); } });
+/* Management announcements */
+var ANNOUNCEMENTS = [
+  'Friendly reminder that Christmas has been on the calendar for 12 months.',
+  'Can we get some movement on these?',
+  'Please make sure your tickets reflect reality.',
+  "If you're blocked, I need to know about it sooner.",
+  "Let's avoid a situation where we're discovering issues on December 24.",
+  "Just because I'm not asking for updates doesn't mean I'm not looking.",
+  "I'd like to see a little more urgency here.",
+  'As a reminder, purchasing and wrapping are two distinct deliverables.',
+  "I shouldn't have to chase people for updates.",
+  'Please come to me with solutions.',
+  'Appreciate everyone leaning in here.',
+  "Let's be intentional about how we leverage the weekend.",
+  'The deadline was communicated well in advance.'
+];
+var bannerIdx = 0;
+var bannerEl = document.getElementById('bannerText');
+bannerEl.textContent = ANNOUNCEMENTS[0];
+setInterval(function(){
+  bannerEl.classList.add('fading');
+  setTimeout(function(){
+    bannerIdx = (bannerIdx + 1) % ANNOUNCEMENTS.length;
+    bannerEl.textContent = ANNOUNCEMENTS[bannerIdx];
+    bannerEl.classList.remove('fading');
+  }, 420);
+}, 15000);
+
+/* Live KPIs */
+var STAGE_ORDER = { tobuy:0, claimed:1, purchased:2, wrapped:3, opened:4 };
+function daysUntilChristmas(){
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var xmas = new Date(2026, 11, 25);
+  var d = Math.round((xmas - today) / 86400000);
+  return d < 0 ? 0 : d;
+}
+function updateKpis(){
+  var assigned = 0, purchased = 0, wrappedCount = 0;
+  TICKETS.forEach(function(t){
+    var s = STAGE_ORDER[state[t.key]];
+    if (s >= 1) assigned++;
+    if (s >= 2) purchased++;
+    if (s >= 3) wrappedCount++;
+  });
+  var total = TICKETS.length;
+  document.getElementById('kpiDays').textContent = daysUntilChristmas();
+  document.getElementById('kpiAssigned').textContent = assigned + '/' + total;
+  document.getElementById('kpiPurchased').textContent = purchased + '/' + total;
+  document.getElementById('kpiWrapped').textContent = wrappedCount + '/' + total;
+}
+
+/* Remembered name */
+function savedName(){ try { return localStorage.getItem('boringdad-name') || ''; } catch(e){ return ''; } }
+function saveName(n){ try { localStorage.setItem('boringdad-name', n); } catch(e){} }
+
+/* Tabs */
+var discLoaded = false;
+function showTab(which){
+  var isBoard = which === 'board';
+  document.getElementById('boardView').hidden = !isBoard;
+  document.getElementById('discView').hidden = isBoard;
+  document.getElementById('tabBoard').classList.toggle('active', isBoard);
+  document.getElementById('tabDisc').classList.toggle('active', !isBoard);
+  document.getElementById('tabBoard').setAttribute('aria-selected', isBoard ? 'true' : 'false');
+  document.getElementById('tabDisc').setAttribute('aria-selected', isBoard ? 'false' : 'true');
+  if (!isBoard && !discLoaded){ discLoaded = true; loadMessages(); }
+}
+document.getElementById('tabBoard').addEventListener('click', function(){ showTab('board'); });
+document.getElementById('tabDisc').addEventListener('click', function(){ showTab('disc'); });
+
+/* #ask-management discussion */
+function fmtTime(iso){
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' }) + ', ' +
+         d.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+}
+function discNameValue(){
+  return document.getElementById('discName').value.replace(/^\s+|\s+$/g, '');
+}
+function postMessage(text, parentId){
+  var name = discNameValue();
+  if (!name){ toast('Add your name first.'); document.getElementById('discName').focus(); return; }
+  if (!text){ toast('Write a message first.'); return; }
+  saveName(name);
+  fetch(ENDPOINT, { method:'POST', headers:{ 'Content-Type':'text/plain' },
+    body: JSON.stringify({ action:'post', name:name, text:text, parentId:parentId || '' })
+  }).then(function(r){ return r.json(); }).then(function(res){
+    if (res && res.ok){ loadMessages(); } else { toast('Post did not go through. Try again.'); }
+  }).catch(function(){ toast('Post did not go through. Try again.'); });
+}
+function buildMessage(m, repliesByParent){
+  var item = document.createElement('div'); item.className = 'msg-item';
+  var head = document.createElement('div'); head.className = 'msg-head';
+  head.innerHTML = '<span class="msg-name">' + esc(m.name || 'Anonymous') + '</span><span class="msg-time">' + esc(fmtTime(m.timestamp)) + '</span>';
+  var body = document.createElement('div'); body.className = 'msg-text'; body.textContent = m.text || '';
+  var replyBtn = document.createElement('button'); replyBtn.type = 'button'; replyBtn.className = 'reply-btn'; replyBtn.textContent = 'Reply';
+  var replyBox = document.createElement('div'); replyBox.className = 'reply-box';
+  var replyInput = document.createElement('input'); replyInput.type = 'text'; replyInput.className = 'txt';
+  replyInput.placeholder = 'What have you tried so far?'; replyInput.setAttribute('aria-label', 'Your reply');
+  var replyPost = document.createElement('button'); replyPost.type = 'button'; replyPost.className = 'primary-btn'; replyPost.textContent = 'Post reply';
+  replyBtn.addEventListener('click', function(){ replyBox.classList.toggle('open'); if (replyBox.classList.contains('open')) replyInput.focus(); });
+  replyPost.addEventListener('click', function(){
+    var t = replyInput.value.replace(/^\s+|\s+$/g, '');
+    if (t){ replyInput.value = ''; postMessage(t, m.id); }
+  });
+  replyInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); replyPost.click(); } });
+  replyBox.appendChild(replyInput); replyBox.appendChild(replyPost);
+  item.appendChild(head); item.appendChild(body); item.appendChild(replyBtn); item.appendChild(replyBox);
+  var kids = repliesByParent[String(m.id)] || [];
+  if (kids.length){
+    var wrap = document.createElement('div'); wrap.className = 'replies';
+    kids.forEach(function(k){ wrap.appendChild(buildMessage(k, repliesByParent)); });
+    item.appendChild(wrap);
+  }
+  return item;
+}
+function renderMessages(list){
+  var box = document.getElementById('msgList'); box.innerHTML = '';
+  var sorted = list.slice().sort(function(a, b){ return new Date(a.timestamp) - new Date(b.timestamp); });
+  var byId = {}; sorted.forEach(function(m){ byId[String(m.id)] = m; });
+  var repliesByParent = {}; var tops = [];
+  sorted.forEach(function(m){
+    var pid = m.parentId === null || m.parentId === undefined ? '' : String(m.parentId);
+    if (pid && byId[pid]){ (repliesByParent[pid] = repliesByParent[pid] || []).push(m); }
+    else { tops.push(m); }
+  });
+  if (!tops.length){
+    box.innerHTML = '<div class="msg-empty">No questions yet. Management is standing by.</div>';
+    return;
+  }
+  tops.forEach(function(m){ box.appendChild(buildMessage(m, repliesByParent)); });
+}
+function loadMessages(){
+  fetch(ENDPOINT + '?view=messages').then(function(r){ return r.json(); }).then(function(data){
+    renderMessages(Array.isArray(data) ? data : []);
+  }).catch(function(){
+    document.getElementById('msgList').innerHTML = '<div class="msg-empty">Messages could not be loaded. Try again shortly.</div>';
+  });
+}
+document.getElementById('discName').value = savedName();
+document.getElementById('discPost').addEventListener('click', function(){
+  var input = document.getElementById('discText');
+  var t = input.value.replace(/^\s+|\s+$/g, '');
+  if (t){ input.value = ''; postMessage(t, ''); }
+});
+document.getElementById('discText').addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){ e.preventDefault(); document.getElementById('discPost').click(); }
+});
+document.getElementById('discName').addEventListener('change', function(){
+  var n = discNameValue(); if (n) saveName(n);
+});
+
 render();
 loadState();
 </script>
