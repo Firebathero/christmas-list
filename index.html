@@ -408,8 +408,10 @@ document.getElementById('closeName').addEventListener('click',closeNameDialog);
 document.getElementById('nameOverlay').addEventListener('click',function(e){ if(e.target===this) closeNameDialog(); });
 document.getElementById('nameInput').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('confirmName').click(); } });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ document.getElementById('overlay').classList.remove('open'); closeNameDialog(); } });
-/* Management announcements */
-var ANNOUNCEMENTS = [
+/* Management announcements: shuffled play order, reshuffled each cycle.
+   Jack announcements are interleaved so at least two non-Jack announcements
+   always sit between any two of them. */
+var ANNOUNCEMENTS_NONJACK = [
   'Friendly reminder that Christmas has been on the calendar for 12 months.',
   'Can we get some movement on these?',
   'Please make sure your tickets reflect reality.',
@@ -422,16 +424,81 @@ var ANNOUNCEMENTS = [
   'Please come to me with solutions.',
   'Appreciate everyone leaning in here.',
   "Let's be intentional about how we leverage the weekend.",
-  'The deadline was communicated well in advance.'
+  'The deadline was communicated well in advance.',
+  'Friendly reminder that I mitigate denial-of-service attacks professionally.',
+  'Anyone considering spamming the question channel should remember that I have both your IP address and your home address.',
+  'Some of you seem to be confusing anonymous posting with anonymity.',
+  'I would hate to have to bring my professional threat mitigation experience into a family Christmas list.',
+  'Please do not mistake the absence of rate limiting for permission to test the capacity of this website.',
+  'Abuse of the question channel will result in a mandatory 1:1.',
+  'Anyone attempting to take down the Christmas list will be expected to explain themselves at dinner.',
+  'Please refrain from impersonating other family members in the question channel.'
 ];
+var ANNOUNCEMENTS_JACK = [
+  "Jack, if someone takes this website down and I can't figure out who did it, I'll know it was you.",
+  "Jack, you've unfortunately established yourself as the only person in this family capable of covering their tracks.",
+  "If this website is compromised and I find no evidence of who was responsible, I'll consider that sufficient evidence that it was Jack.",
+  'Jack, before attempting to compromise this website, please factor into your threat model that I know you personally.',
+  'Jack, anonymous cyberattacks become considerably more difficult when the suspect pool is our immediate family.',
+  'Jack, there is no bug bounty program for the Christmas list.',
+  'Jack, any vulnerabilities discovered on this website can be communicated to me verbally at dinner.',
+  'Jack, you do not have authorization to conduct penetration testing on the Christmas list.',
+  "Jack, please resist the urge to inspect element. It's Christmas.",
+  "Jack, I understand that you may have identified several vulnerabilities. I'm asking you as a brother to leave them alone."
+];
+function shuffleList(list){
+  var a = list.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+// Non-Jack announcements that ended the previous cycle. Starts at 1 so the
+// first cycle keeps its original opening gap of 1.
+var prevTrailingGap = 1;
+function buildPlayOrder(){
+  var nonJack = shuffleList(ANNOUNCEMENTS_NONJACK);
+  var jack = shuffleList(ANNOUNCEMENTS_JACK);
+  // gaps[i] = non-Jack announcements before jack[i]; gaps[jack.length] = trailing.
+  // Between-Jack gaps start at 2. The opening gap must make up whatever the
+  // previous cycle's trailing gap lacked, so the combined gap across the
+  // reshuffle seam is always at least 2. Leftover non-Jack announcements are
+  // dealt into random gaps.
+  var minOpen = 2 - prevTrailingGap; if (minOpen < 0) minOpen = 0;
+  var gaps = [];
+  var i;
+  for (i = 0; i <= jack.length; i++) gaps.push(i === 0 ? minOpen : (i < jack.length ? 2 : 0));
+  var used = 0;
+  gaps.forEach(function(g){ used += g; });
+  var leftover = nonJack.length - used;
+  while (leftover > 0){
+    gaps[Math.floor(Math.random() * gaps.length)]++;
+    leftover--;
+  }
+  var order = [];
+  var n = 0;
+  for (i = 0; i < jack.length; i++){
+    for (var k = 0; k < gaps[i]; k++) order.push(nonJack[n++]);
+    order.push(jack[i]);
+  }
+  for (var t = 0; t < gaps[jack.length]; t++) order.push(nonJack[n++]);
+  prevTrailingGap = gaps[jack.length];
+  return order;
+}
+var playOrder = buildPlayOrder();
 var bannerIdx = 0;
 var bannerEl = document.getElementById('bannerText');
-bannerEl.textContent = ANNOUNCEMENTS[0];
+bannerEl.textContent = playOrder[0];
 setInterval(function(){
   bannerEl.classList.add('fading');
   setTimeout(function(){
-    bannerIdx = (bannerIdx + 1) % ANNOUNCEMENTS.length;
-    bannerEl.textContent = ANNOUNCEMENTS[bannerIdx];
+    bannerIdx++;
+    if (bannerIdx >= playOrder.length){
+      playOrder = buildPlayOrder();
+      bannerIdx = 0;
+    }
+    bannerEl.textContent = playOrder[bannerIdx];
     bannerEl.classList.remove('fading');
   }, 420);
 }, 15000);
