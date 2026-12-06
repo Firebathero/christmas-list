@@ -206,7 +206,7 @@
     <button type="button" id="tabBoard" class="active" role="tab" aria-selected="true">Board</button>
     <button type="button" id="tabDisc" role="tab" aria-selected="false">#ask-management</button>
     <button type="button" id="tabGame" role="tab" aria-selected="false">ChristmasScape</button>
-    <span class="game-pointer" aria-hidden="true">New: win real money</span>
+    <span class="game-pointer" aria-hidden="true">Gift card: $1 per million XP</span>
     <span class="ask-pointer" aria-hidden="true"><span class="arr">&#8592;</span> Questions? Ask here</span>
   </div>
 
@@ -226,7 +226,7 @@
   <section class="promo" aria-label="ChristmasScape promotion">
     <div class="promo-copy">
       <div class="promo-head">New: ChristmasScape, the family game</div>
-      <div class="promo-sub">$1 for every million XP you have by Christmas Day, paid by Ryan. Your village keeps working while you are away.</div>
+      <div class="promo-sub">Earn a gift card for your XP: $1 for every million XP you have by Christmas Day. Your village keeps working while you are away.</div>
     </div>
     <button type="button" class="promo-btn" id="promoPlay">Play now</button>
   </section>
@@ -258,7 +258,7 @@
   </div>
 
   <div id="gameView" class="game-view" hidden>
-    <p class="game-payout">ChristmasScape pays out: $1 for every million XP you have by Christmas Day, paid by Ryan.</p>
+    <p class="game-payout">ChristmasScape pays out in gift cards: $1 for every million XP you have by Christmas Day.</p>
 
     <section class="host-panel" aria-label="Start testing as Ryan">
       <h3>Host test: log in and start your character now</h3>
@@ -511,7 +511,7 @@ var ANNOUNCEMENTS_NONJACK = [
   'Abuse of the question channel will result in a mandatory 1:1.',
   'Anyone attempting to take down the Christmas list will be expected to explain themselves at dinner.',
   'Please refrain from impersonating other family members in the question channel.',
-  'Management has added a game to this board. ChristmasScape, third tab. One dollar for every million XP you have by Christmas, paid by Ryan.'
+  'Management has added a game to this board. ChristmasScape, third tab. Earn a gift card for your XP, one dollar for every million XP by Christmas.'
 ];
 var ANNOUNCEMENTS_JACK = [
   "Jack, if someone takes this website down and I can't figure out who did it, I'll know it was you.",
@@ -664,7 +664,7 @@ function fallbackCopy(text){
 }
 function inviteMessage(name, link){
   var who = name ? name : 'there';
-  return 'Hi ' + who + ' - here is your personal ChristmasScape invite: ' + link + '  Tap it to enter the village and start your character. It saves automatically, your village keeps working while you are away, and you use this same link to get back in on this device. Keep it private, it is your login. Prize: $1 for every million XP you have by Christmas Day, paid by Ryan. The game is the third tab on the Christmas list board too.';
+  return 'Hi ' + who + ' - here is your personal ChristmasScape invite: ' + link + '  Tap it to enter the village and start your character. It saves automatically, your village keeps working while you are away, and you use this same link to get back in on this device. Keep it private, it is your login. Earn a gift card for your XP: $1 for every million XP you have by Christmas Day. The game is the third tab on the Christmas list board too.';
 }
 var ryanStartBtn = document.getElementById('ryanStart');
 if (ryanStartBtn) ryanStartBtn.addEventListener('click', function(){
