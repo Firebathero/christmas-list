@@ -105,19 +105,21 @@
   .tabs #tabDisc{background:var(--ask-bg);color:var(--ask-text);font-weight:700;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px}
   .tabs #tabDisc:hover{color:var(--ask-text);background:var(--ask-bg-strong)}
   .tabs #tabDisc.active{color:var(--ask-text);background:var(--ask-bg-strong);border-bottom-color:#b7791f}
-  .tabs #tabGame{background:var(--game-bg);color:var(--game-text);font-weight:700;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px}
-  .tabs #tabGame:hover{color:var(--game-text);background:var(--game-bg-strong)}
-  .tabs #tabGame.active{color:var(--game-text);background:var(--game-bg-strong);border-bottom-color:var(--game-accent)}
+  .tabs #tabGame{background:#00875a;color:#fff;font-weight:800;border-radius:8px 8px 0 0;padding-left:16px;padding-right:16px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .tabs #tabGame:hover{color:#fff;background:#006644}
+  .tabs #tabGame.active{color:#fff;background:#006644;border-bottom-color:#004d33}
   .game-view{margin-top:16px}
+  .game-payout{font-size:14px;line-height:1.5;color:var(--text);margin:0 0 10px}
   .game-top{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px}
   .game-open{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
   #village{display:block;background:var(--surface);box-shadow:var(--shadow)}
   @media(max-width:700px){#village{height:80vh !important;min-height:520px}.tabs{flex-wrap:wrap}.game-top{justify-content:flex-start}}
   .ask-pointer{display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:10px;background:var(--ask-bg);color:var(--ask-text);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;animation:ask-nudge 1.6s ease-in-out infinite}
   .ask-pointer .arr{font-size:13px;line-height:1}
+  .game-pointer{display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:10px;background:#00875a;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;animation:ask-nudge 1.6s ease-in-out infinite;box-shadow:0 1px 3px rgba(0,0,0,.2)}
   @keyframes ask-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
-  @media (prefers-reduced-motion: reduce){.ask-pointer{animation:none}}
-  @media(max-width:480px){.ask-pointer{font-size:11px;margin-left:6px;padding:3px 7px}}
+  @media (prefers-reduced-motion: reduce){.ask-pointer,.game-pointer{animation:none}}
+  @media(max-width:480px){.ask-pointer{font-size:11px;margin-left:6px;padding:3px 7px}.game-pointer{font-size:11px;margin-left:6px;padding:3px 7px}}
   .banner{display:flex;align-items:center;gap:10px;background:var(--blue-soft);border:1px solid var(--border);border-radius:8px;padding:9px 14px;margin-top:14px;font-size:13.5px;line-height:1.45}
   .banner svg{flex:0 0 auto;color:var(--blue)}
   .banner .msg{transition:opacity .4s ease}
@@ -184,6 +186,7 @@
     <button type="button" id="tabBoard" class="active" role="tab" aria-selected="true">Board</button>
     <button type="button" id="tabDisc" role="tab" aria-selected="false">#ask-management</button>
     <button type="button" id="tabGame" role="tab" aria-selected="false">ChristmasScape</button>
+    <span class="game-pointer" aria-hidden="true">New: win real money</span>
     <span class="ask-pointer" aria-hidden="true"><span class="arr">&#8592;</span> Questions? Ask here</span>
   </div>
 
@@ -227,6 +230,7 @@
   </div>
 
   <div id="gameView" class="game-view" hidden>
+    <p class="game-payout">ChristmasScape pays out: $1 for every million XP you have by Christmas Day, paid by Ryan.</p>
     <div class="game-top">
       <a class="game-open" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/" target="_blank" rel="noopener">Open full screen &#8599;</a>
     </div>
@@ -457,7 +461,8 @@ var ANNOUNCEMENTS_NONJACK = [
   'Please do not mistake the absence of rate limiting for permission to test the capacity of this website.',
   'Abuse of the question channel will result in a mandatory 1:1.',
   'Anyone attempting to take down the Christmas list will be expected to explain themselves at dinner.',
-  'Please refrain from impersonating other family members in the question channel.'
+  'Please refrain from impersonating other family members in the question channel.',
+  'Management has added a game to this board. ChristmasScape, third tab. One dollar for every million XP you have by Christmas, paid by Ryan.'
 ];
 var ANNOUNCEMENTS_JACK = [
   "Jack, if someone takes this website down and I can't figure out who did it, I'll know it was you.",
