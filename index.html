@@ -126,6 +126,8 @@
   .disc-helper{font-size:12.5px;color:var(--muted);margin:10px 0 0}
   .msg-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
   .msg-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:12px 14px}
+  .msg-item.not-saved{opacity:.68;border-style:dashed}
+  .not-saved-note{font-size:12.5px;color:var(--red);font-weight:600;margin-top:6px;line-height:1.45}
   .msg-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
   .msg-name{font-weight:700;font-size:13.5px}
   .msg-time{color:var(--faint);font-size:12px}
@@ -487,19 +489,70 @@ function fmtTime(iso){
 function discNameValue(){
   return document.getElementById('discName').value.replace(/^\s+|\s+$/g, '');
 }
+var serverMessages = [];
+var localMessages = [];
+var idAlias = {};
+function getCombinedMessages(){
+  var alias = {};
+  for (var ak in idAlias) alias[ak] = idAlias[ak];
+  localMessages.forEach(function(m){ if (m._tempId && String(m._tempId) !== String(m.id)) alias[String(m._tempId)] = m.id; });
+  var serverIds = {}; serverMessages.forEach(function(m){ serverIds[String(m.id)] = true; });
+  var combined = [];
+  serverMessages.forEach(function(m){
+    var copy = m;
+    if (m.parentId !== null && m.parentId !== undefined && alias[String(m.parentId)]){
+      copy = {}; for (var k in m) copy[k] = m[k]; copy.parentId = alias[String(m.parentId)];
+    }
+    combined.push(copy);
+  });
+  localMessages.forEach(function(m){
+    if (!serverIds[String(m.id)]){
+      if (m.parentId !== null && m.parentId !== undefined && alias[String(m.parentId)]){
+        var c2 = {}; for (var k2 in m) c2[k2] = m[k2]; c2.parentId = alias[String(m.parentId)]; combined.push(c2);
+      } else { combined.push(m); }
+    }
+  });
+  return combined;
+}
+function renderCombinedMessages(){ renderMessages(getCombinedMessages()); }
 function postMessage(text, parentId){
   var name = discNameValue();
   if (!name){ toast('Add your name first.'); document.getElementById('discName').focus(); return; }
   if (!text){ toast('Write a message first.'); return; }
   saveName(name);
+  var tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+  var optimistic = { id: tempId, _tempId: tempId, name: name, text: text, parentId: parentId || '', timestamp: new Date().toISOString(), _optimistic: true, _pending: true, _failed: false };
+  localMessages.push(optimistic);
+  renderCombinedMessages();
+  var payloadParentId = parentId || '';
+  localMessages.forEach(function(m){ if (String(m._tempId) === String(parentId) && String(m.id) !== String(m._tempId)) payloadParentId = m.id; });
   fetch(ENDPOINT, { method:'POST', headers:{ 'Content-Type':'text/plain' },
-    body: JSON.stringify({ action:'post', name:name, text:text, parentId:parentId || '' })
+    body: JSON.stringify({ action:'post', name:name, text:text, parentId:payloadParentId })
   }).then(function(r){ return r.json(); }).then(function(res){
-    if (res && res.ok){ loadMessages(); } else { toast('Post did not go through. Try again.'); }
-  }).catch(function(){ toast('Post did not go through. Try again.'); });
+    if (res && res.ok){
+      var oldTempId = optimistic._tempId;
+      if (res.id !== undefined && res.id !== null && res.id !== '') optimistic.id = res.id;
+      if (String(optimistic.id) !== String(oldTempId)) idAlias[String(oldTempId)] = optimistic.id;
+      if (res.timestamp) optimistic.timestamp = res.timestamp;
+      optimistic._pending = false; optimistic._failed = false;
+      localMessages.forEach(function(m){ if (String(m.parentId) === String(oldTempId)) m.parentId = optimistic.id; });
+      renderCombinedMessages();
+      loadMessages();
+    } else {
+      optimistic._pending = false; optimistic._failed = true;
+      renderCombinedMessages();
+      toast('Post did not go through. Try again.');
+    }
+  }).catch(function(){
+    optimistic._pending = false; optimistic._failed = true;
+    renderCombinedMessages();
+    toast('Post did not go through. Try again.');
+  });
 }
 function buildMessage(m, repliesByParent){
-  var item = document.createElement('div'); item.className = 'msg-item';
+  var item = document.createElement('div'); item.className = 'msg-item' + (m._failed ? ' not-saved' : '');
+  if (m._tempId) item.setAttribute('data-temp-id', m._tempId);
+  if (m.id) item.setAttribute('data-msg-id', String(m.id));
   var head = document.createElement('div'); head.className = 'msg-head';
   head.innerHTML = '<span class="msg-name">' + esc(m.name || 'Anonymous') + '</span><span class="msg-time">' + esc(fmtTime(m.timestamp)) + '</span>';
   var body = document.createElement('div'); body.className = 'msg-text'; body.textContent = m.text || '';
@@ -515,7 +568,12 @@ function buildMessage(m, repliesByParent){
   });
   replyInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); replyPost.click(); } });
   replyBox.appendChild(replyInput); replyBox.appendChild(replyPost);
-  item.appendChild(head); item.appendChild(body); item.appendChild(replyBtn); item.appendChild(replyBox);
+  item.appendChild(head); item.appendChild(body);
+  if (m._failed){
+    var note = document.createElement('div'); note.className = 'not-saved-note'; note.textContent = 'Not saved, check your connection and try again';
+    item.appendChild(note);
+  }
+  item.appendChild(replyBtn); item.appendChild(replyBox);
   var kids = repliesByParent[String(m.id)] || [];
   if (kids.length){
     var wrap = document.createElement('div'); wrap.className = 'replies';
@@ -527,11 +585,11 @@ function buildMessage(m, repliesByParent){
 function renderMessages(list){
   var box = document.getElementById('msgList'); box.innerHTML = '';
   var sorted = list.slice().sort(function(a, b){ return new Date(a.timestamp) - new Date(b.timestamp); });
-  var byId = {}; sorted.forEach(function(m){ byId[String(m.id)] = m; });
+  var byId = {}; sorted.forEach(function(m){ byId[String(m.id)] = m; if (m._tempId) byId[String(m._tempId)] = m; });
   var repliesByParent = {}; var tops = [];
   sorted.forEach(function(m){
     var pid = m.parentId === null || m.parentId === undefined ? '' : String(m.parentId);
-    if (pid && byId[pid]){ (repliesByParent[pid] = repliesByParent[pid] || []).push(m); }
+    if (pid && byId[pid]){ var key = String(byId[pid].id); (repliesByParent[key] = repliesByParent[key] || []).push(m); }
     else { tops.push(m); }
   });
   if (!tops.length){
@@ -542,9 +600,14 @@ function renderMessages(list){
 }
 function loadMessages(){
   fetch(ENDPOINT + '?view=messages').then(function(r){ return r.json(); }).then(function(data){
-    renderMessages(Array.isArray(data) ? data : []);
+    serverMessages = Array.isArray(data) ? data : [];
+    var serverIds = {}; serverMessages.forEach(function(m){ serverIds[String(m.id)] = true; });
+    // Once a reconciled local entry is confirmed on the server, drop the local copy so the server version is the single source.
+    localMessages = localMessages.filter(function(m){ return m._failed || m._pending || !serverIds[String(m.id)]; });
+    renderCombinedMessages();
   }).catch(function(){
-    document.getElementById('msgList').innerHTML = '<div class="msg-empty">Messages could not be loaded. Try again shortly.</div>';
+    if (serverMessages.length || localMessages.length){ renderCombinedMessages(); }
+    else { document.getElementById('msgList').innerHTML = '<div class="msg-empty">Messages could not be loaded. Try again shortly.</div>'; }
   });
 }
 document.getElementById('discName').value = savedName();
