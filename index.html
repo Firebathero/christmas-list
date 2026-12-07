@@ -252,6 +252,20 @@
   .msg-empty{border:1.5px dashed var(--border);border-radius:8px;color:var(--faint);font-size:13px;text-align:center;padding:20px 12px;line-height:1.5}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#172b4d;color:#fff;padding:10px 14px;border-radius:8px;font-size:13.5px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #printSheet{display:none}
+  @media print{
+    @page{margin:18mm 16mm}
+    html,body{background:#fff !important;color:#000 !important}
+    body>*:not(#printSheet){display:none !important}
+    #printSheet{display:block;font-family:Georgia,"Times New Roman",Times,serif;color:#000}
+    #printSheet h1{font-size:24px;margin:0 0 4px;font-weight:700}
+    #printSheet .print-date{font-size:14px;margin:0 0 18px}
+    #printSheet ol{margin:0;padding-left:22px}
+    #printSheet li{margin:0 0 14px;page-break-inside:avoid}
+    #printSheet .print-title{font-size:15.5px;font-weight:700;line-height:1.35}
+    #printSheet .print-meta{font-size:13px;line-height:1.5;margin-top:2px}
+    #printSheet .print-url{font-size:12px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all}
+  }
 </style>
 </head>
 <body>
@@ -259,6 +273,7 @@
   <div class="grid" aria-hidden="true">▦</div>
   <div class="logo">Jira <span>BORINGDAD</span></div>
   <div class="topsearch">
+    <button type="button" id="printBtn" class="theme-toggle" aria-label="Print the shopping list"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print list</span></button>
     <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span></button>
     <span class="avatar" style="background:#d32f2f" title="Ryan Furton">RF</span>
   </div>
@@ -437,6 +452,12 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section id="printSheet" aria-hidden="true">
+  <h1>Ryan's Christmas List</h1>
+  <p class="print-date">Furton Christmas: Dec 20</p>
+  <ol id="printItems"></ol>
+</section>
+
 <script>
 var COLUMNS = [
   { id:'tobuy', title:'To Buy', hint:'WIP limit: your wallet' },
@@ -448,31 +469,31 @@ var COLUMNS = [
 var TICKETS = [
   { key:'RYAN-1', title:'Philips Norelco Multigroom 9000', spec:'All-in-one trimmer, the trimmer on the list.', status:'tobuy',
     url:'https://www.usa.philips.com/c-m-pe/multigroomers/all-in-one-trimmer-9000-series',
-    desc:'The Philips Norelco Multigroom 9000 trimmer. One tool, done. This is the grooming ticket and the closest thing on this board to an actual need.',
+    desc:'Philips Norelco Multigroom 9000 all-in-one trimmer.',
     criteria:['Philips Norelco Multigroom 9000 (not a substitute model)','New / sealed is fine, no resale hunt needed'], kv:[['Size / fit','n/a'],['Color','As listed']] },
   { key:'RYAN-2', title:'Quarter zip sweater', spec:'Size XL', status:'tobuy',
     url:'https://www.untuckit.com/products/belguardo-w-suede-black',
-    desc:'Quarter zip sweater, size XL. Clean, simple, goes with everything.',
+    desc:'Quarter zip sweater, size XL.',
     criteria:['Size: XL','Quarter zip style'], kv:[['Size / fit','XL'],['Color','Any']] },
   { key:'RYAN-3', title:'Gym tee', spec:'Size XL • Cheap & comfy is the brief', status:'tobuy',
     url:'https://www.kohls.com/product/prd-3591143/mens-under-armour-tech-tee.jsp?skuid=80983773',
-    desc:'A gym tee, size XL. Ryan is training 3-4x a week now, so tees are a consumable, not a luxury. Cheap and comfy beats fancy.',
+    desc:'Gym tee, size XL.',
     criteria:['Size: XL','Comfortable for training, no stiff fashion tee'], kv:[['Size / fit','XL'],['Color','Any']] },
   { key:'RYAN-4', title:'Gym shorts', spec:'Any color', status:'tobuy',
     url:'https://www.target.com/s/mens+gym',
-    desc:'Gym shorts. Same logic as the tee: rotation gear for regular sessions, bought to be used hard.',
+    desc:'Gym shorts.',
     criteria:['Training-friendly fit'], kv:[['Size / fit','n/a'],['Color','Any']] },
   { key:'RYAN-5', title:'Crocs InMotion Pacer sneakers', spec:'Black/Atmosphere (white bottom) • Size 11 • The croccers', status:'tobuy',
     url:'https://www.crocs.com/p/mens-inmotion-literide-pacer/210831.html?cid=0OC&adid=instagram_social_US_shoppable_210831_0OC',
-    desc:'Crocs Men\u2019s InMotion Pacer Sneakers in Black/Atmosphere, the white bottom ones, size 11, straight off crocs.com. Ryan likes these, will live in them, and specifically does not want a resale-shoe treasure hunt.',
+    desc:'Crocs Men\u2019s InMotion Pacer Sneakers, Black/Atmosphere (white bottom), size 11.',
     criteria:['Crocs InMotion Pacer, men\u2019s','Color: Black/Atmosphere (white bottom)','Size: 11','Buy new, no resale / no slides substitute'], kv:[['Size / fit','11'],['Color','Black/Atmosphere (white bottom)']] },
   { key:'RYAN-6', title:'Steam gift card', spec:'Any amount • Digital, zero waste, it will get burned', status:'tobuy',
     url:'https://store.steampowered.com/digitalgiftcards/selectgiftcard',
-    desc:'A Steam gift card, any amount. Digital, instant, and guaranteed to be spent, the safest ticket on the board if every other ticket gets claimed.',
+    desc:'Steam gift card, any amount.',
     criteria:['Steam gift card (physical or digital)','Any amount, giver\u2019s choice'], kv:[['Size / fit','Any amount'],['Color','Digital']] },
   { key:'RYAN-7', title:'ChatGPT gift card', spec:'$15-$250 • Redeems for ChatGPT Plus on the web', status:'tobuy',
     url:'https://www.bestbuy.com/product/openai-chatgpt-50-gift-card-digital/JJG34P73VQ/sku/6688128?utm_source=meta&utm_medium=feed&fs=tov607',
-    desc:'A ChatGPT gift card, the new askable AI gift. Cards run $15 to $250, are sold at Best Buy or in ChatGPT settings, and redeem at chatgpt.com/redeem toward Plus on the web.',
+    desc:'ChatGPT gift card, $15 to $250. Sold at Best Buy or in ChatGPT settings. Redeems at chatgpt.com/redeem toward Plus on the web.',
     criteria:['ChatGPT gift card','Any amount in the $15-$250 range','Redeemable on the web for Plus'], kv:[['Size / fit','$15-$250'],['Color','Digital']] }
 ];
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyP7mAtOIGEVsbzxexzAJq_aoZOgfW1vEzjT1qhR1JQuGWf4XKjf08zfY_oEolr6ZVNoA/exec';
@@ -549,7 +570,24 @@ function render(){
   document.getElementById('progressBar').style.width=Math.round(wrapped/TICKETS.length*100)+'%';
   document.getElementById('progressLabel').textContent=wrapped+' of '+TICKETS.length+' wrapped';
   updateKpis();
+  renderPrintList();
 }
+/* Print-only shopping list, rebuilt from the same live ticket/claim state as the board */
+function renderPrintList(){
+  var ol=document.getElementById('printItems'); if(!ol) return;
+  ol.innerHTML='';
+  TICKETS.forEach(function(t){
+    var li=document.createElement('li');
+    var details=t.kv.map(function(r){ return r[0]+': '+r[1]; }).join(' &middot; ');
+    var meta=details+' &mdash; Status: '+colTitle(state[t.key])+(claimedBy[t.key]?' &mdash; Claimed by '+esc(claimedBy[t.key]):'');
+    li.innerHTML='<div class="print-title">'+esc(t.title)+'</div>'
+      +'<div class="print-meta">'+meta+'</div>'
+      +(t.url?'<div class="print-url">'+esc(t.url)+'</div>':'');
+    ol.appendChild(li);
+  });
+}
+var printBtn=document.getElementById('printBtn');
+if(printBtn) printBtn.addEventListener('click',function(){ renderPrintList(); window.print(); });
 function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},2200); }
 function openModal(key){
   selected=TICKETS.filter(function(t){return t.key===key;})[0]; if(!selected) return;
