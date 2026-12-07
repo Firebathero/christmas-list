@@ -134,11 +134,42 @@
   .invite-row .name-in{width:130px;flex:0 1 130px}
   .invite-row .link-in{flex:1;min-width:200px}
   .game-view{margin-top:16px}
-  .game-payout{font-size:15px;line-height:1.5;color:var(--text);margin:0 0 10px;font-weight:700}
+  .player-entry{background:linear-gradient(135deg,var(--game-bg) 0%,var(--game-bg-strong) 100%);border:2px solid var(--game-accent);border-bottom:4px solid #e3a008;border-radius:14px;padding:22px 20px 18px;box-shadow:var(--shadow-lg);color:var(--game-text)}
+  .player-entry-top{display:flex;align-items:flex-start;gap:12px}
+  .player-entry-icon{flex:0 0 auto;width:44px;height:44px;border-radius:10px;background:#00875a;color:#ffd94d;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  .player-entry-title{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:800;color:var(--game-text)}
+  .player-entry-sub{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--game-text);opacity:.92;max-width:640px}
+  .player-entry-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .player-entry-row .txt{flex:1;min-width:220px;padding:14px 16px;font-size:15px;border:2px solid var(--game-accent);border-radius:10px;background:var(--surface);color:var(--text);box-shadow:inset 0 1px 3px rgba(9,30,66,.12)}
+  .player-entry-row .txt:focus{outline:3px solid #ffc400;outline-offset:1px;border-color:#00875a}
+  .player-entry-row .txt::placeholder{color:var(--faint)}
+  .player-enter-btn{flex:0 0 auto;background:#00875a;color:#fff;border:2px solid #00875a;border-radius:10px;padding:14px 26px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(0,135,90,.35);white-space:nowrap;letter-spacing:.01em}
+  .player-enter-btn:hover{background:#006644;border-color:#006644}
+  .player-enter-btn:focus-visible{outline:3px solid #ffc400;outline-offset:2px}
+  .player-entry-note{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--game-text);opacity:.88}
+  .player-entry-note strong{font-weight:700}
+  @media(max-width:640px){.player-entry{padding:18px 16px 16px}.player-entry-title{font-size:23px}.player-entry-row{flex-direction:column}.player-entry-row .txt{min-width:0;width:100%}.player-enter-btn{width:100%;text-align:center;padding:15px 20px}}
+  .game-hero-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px 2px 10px}
+  .game-payout{font-size:15px;line-height:1.5;color:var(--text);margin:0;font-weight:700;flex:1;min-width:220px}
   .game-top{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px}
-  .game-open{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
-  #village{display:block;background:var(--surface);box-shadow:var(--shadow)}
-  @media(max-width:700px){#village{height:80vh !important;min-height:520px}.tabs{flex-wrap:wrap}.game-top{justify-content:flex-start}}
+  .game-open{font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 12px;box-shadow:var(--shadow);white-space:nowrap}
+  .game-open:hover{text-decoration:none;border-color:var(--game-accent)}
+  .game-frame-wrap{background:linear-gradient(135deg,#064e2b 0%,#00875a 55%,#14a06b 100%);padding:6px;border-radius:14px;box-shadow:var(--shadow-lg),0 0 0 1px rgba(6,78,43,.25);border-bottom:4px solid #e3a008}
+  #village{display:block;background:var(--surface);box-shadow:none;width:100%}
+  .host-tools{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+  .host-tools summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 16px;font-size:14px;font-weight:800;color:var(--text);background:var(--surface2);user-select:none}
+  .host-tools summary::-webkit-details-marker{display:none}
+  .host-tools summary:hover{background:var(--surface3)}
+  .host-tools summary .host-tools-hint{font-weight:600;font-size:12.5px;color:var(--muted);margin-left:auto}
+  .host-tools summary .chev{transition:transform .2s ease;font-size:12px;color:var(--muted)}
+  .host-tools[open ] summary .chev{transform:rotate(180deg)}
+  .host-tools-body{padding:14px 14px 2px;background:var(--bg)}
+  .host-tools-body .host-panel,.host-tools-body .invite-panel{margin-bottom:12px}
+  .disc-intro{font-size:14.5px;line-height:1.55;color:var(--text);margin:0 0 12px;font-weight:600}
+  .disc-intro-wrap{background:var(--ask-bg);color:var(--ask-text);border:1px solid var(--ask-bg-strong);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px}
+  .disc-intro-wrap .disc-intro{color:var(--ask-text)}
+  .disc-intro-wrap p{margin:0}
+  @media(max-width:700px){#village{height:80vh !important;min-height:520px}.tabs{flex-wrap:wrap}.game-top{justify-content:flex-start}.game-hero-head{margin-top:14px}}
   .ask-pointer{display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:8px;background:var(--ask-bg);color:var(--ask-text);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 2px rgba(9,30,66,.18);animation:ask-nudge 1.6s ease-in-out infinite}
   .ask-pointer .arr{font-size:13px;line-height:1}
   @keyframes ask-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
@@ -209,7 +240,7 @@
   <div class="tabs" role="tablist" aria-label="Board views">
     <button type="button" id="tabBoard" class="active" role="tab" aria-selected="true">Board</button>
     <button type="button" id="tabDisc" role="tab" aria-selected="false">#ask-management</button>
-    <span class="ask-pointer" aria-hidden="true"><span class="arr">&#8592;</span> Questions? Ask here</span>
+    <span class="ask-pointer" aria-hidden="true"><span class="arr">&#8592;</span> Questions about presents? Ask here</span>
     <button type="button" id="tabGame" role="tab" aria-selected="false"><svg class="game-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 1.8 18.6 11h-3.4l4.6 6.2H4.2L8.8 11H5.4Z"/><rect x="10.7" y="17.2" width="2.6" height="4.4" rx=".6"/></svg><span class="game-label">ChristmasScape</span><span class="game-badge">$1 per 1M XP</span></button>
   </div>
 
@@ -248,6 +279,9 @@
 
   <div id="discView" hidden>
     <div class="disc">
+      <div class="disc-intro-wrap">
+        <p class="disc-intro">Questions about presents, who claimed what, or the list itself go here.</p>
+      </div>
       <div class="disc-form">
         <input id="discName" class="txt" type="text" placeholder="Your name" autocomplete="off" aria-label="Your name" />
         <div class="disc-post-row">
@@ -261,8 +295,40 @@
   </div>
 
   <div id="gameView" class="game-view" hidden>
-    <p class="game-payout">ChristmasScape pays out in gift cards: $1 for every million XP you have by Christmas Day.</p>
+    <section class="player-entry" aria-label="Enter ChristmasScape">
+      <div class="player-entry-top">
+        <div class="player-entry-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 1.8 18.6 11h-3.4l4.6 6.2H4.2L8.8 11H5.4Z"/><rect x="10.7" y="17.2" width="2.6" height="4.4" rx=".6"/></svg></div>
+        <div>
+          <h2 class="player-entry-title">Jump into your village</h2>
+          <p class="player-entry-sub">Paste the personal invite link Ryan sent you, and you are in. No account, no password.</p>
+        </div>
+      </div>
+      <div class="player-entry-row">
+        <input id="playerInvite" class="txt" type="url" placeholder="Paste your personal invite link here" autocomplete="off" aria-label="Your personal invite link" />
+        <button type="button" id="playerEnter" class="player-enter-btn">Enter my village</button>
+      </div>
+      <p class="player-entry-note"><strong>Your link is your login.</strong> It works on any device, and your village keeps growing while you are away.</p>
+    </section>
 
+    <div class="game-hero-head">
+      <p class="game-payout">ChristmasScape pays out in gift cards: $1 for every million XP you have by Christmas Day.</p>
+      <a class="game-open" id="gameOpenLink" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/" target="_blank" rel="noopener">Open full screen &#8599;</a>
+    </div>
+
+    <div class="game-frame-wrap">
+    <iframe
+      id="village"
+      title="ChristmasScape"
+      data-src="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/"
+      style="width:100%;height:1050px;border:0;border-radius:10px;"
+      allow="clipboard-write"
+      referrerpolicy="no-referrer">
+    </iframe>
+    </div>
+
+    <details class="host-tools" id="hostTools">
+      <summary><span>Host tools</span><span class="host-tools-hint">For Ryan only</span><span class="chev" aria-hidden="true">&#9660;</span></summary>
+      <div class="host-tools-body">
     <section class="host-panel" aria-label="Start testing as Ryan">
       <h3>Host test: log in and start your character now</h3>
       <p>Paste your own personal invite link below and start immediately, or skip it and start on the game's title screen. Either way the game loads right here, no extra sign up.</p>
@@ -282,18 +348,8 @@
         <button type="button" id="copyAllInvites" class="ghost-btn">Copy all filled invites</button>
       </div>
     </section>
-
-    <div class="game-top">
-      <a class="game-open" id="gameOpenLink" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/" target="_blank" rel="noopener">Open full screen &#8599;</a>
-    </div>
-    <iframe
-      id="village"
-      title="ChristmasScape"
-      data-src="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/"
-      style="width:100%;height:1050px;border:0;border-radius:10px;"
-      allow="clipboard-write"
-      referrerpolicy="no-referrer">
-    </iframe>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -669,6 +725,16 @@ function inviteMessage(name, link){
   var who = name ? name : 'there';
   return 'Hi ' + who + ' - here is your personal ChristmasScape invite: ' + link + '  Tap it to enter the village and start your character. It saves automatically, your village keeps working while you are away, and you use this same link to get back in on this device. Keep it private, it is your login. Earn a gift card for your XP: $1 for every million XP you have by Christmas Day. The game is the third tab on the Christmas list board too.';
 }
+var playerEnterBtn = document.getElementById('playerEnter');
+var playerInviteInput = document.getElementById('playerInvite');
+function enterPlayerVillage(){
+  var v = playerInviteInput ? playerInviteInput.value.replace(/^\s+|\s+$/g,'') : '';
+  if (v && !/^https?:\/\//i.test(v)){ toast('That does not look like a link. Paste the full invite link Ryan sent you.'); if(playerInviteInput) playerInviteInput.focus(); return; }
+  loadGameUrl(v || GAME_URL);
+  toast(v ? 'Loading your village...' : 'Loading ChristmasScape...');
+}
+if (playerEnterBtn) playerEnterBtn.addEventListener('click', enterPlayerVillage);
+if (playerInviteInput) playerInviteInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); enterPlayerVillage(); } });
 var ryanStartBtn = document.getElementById('ryanStart');
 if (ryanStartBtn) ryanStartBtn.addEventListener('click', function(){
   var v = document.getElementById('ryanInvite').value.replace(/^\s+|\s+$/g,'');
