@@ -120,13 +120,13 @@
   @keyframes game-shine{0%{left:-70%}32%{left:135%}100%{left:135%}}
   .tabs #tabGame .game-icon{flex:0 0 auto;color:#ffd94d;position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
   .tabs #tabGame .game-label{position:relative;z-index:1;white-space:nowrap}
-  .promo{margin-top:12px;background:linear-gradient(120deg,#006644 0%,#00875a 55%,#0f9d68 100%);color:#fff;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.22)}
-  .promo-copy{flex:1;min-width:0}
+  .promo{margin-top:12px;background:linear-gradient(120deg,#006644 0%,#00875a 55%,#0f9d68 100%);color:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.22)}
+  .promo-copy{min-width:0;max-width:720px}
   .promo-head{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
   .promo-sub{font-size:13.5px;line-height:1.5;margin-top:4px;opacity:.95}
-  .promo-btn{flex:0 0 auto;background:#fff;color:#006644;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;transition:background-color .15s ease,box-shadow .15s ease}
+  .promo-btn{background:#fff;color:#006644;border:0;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;transition:background-color .15s ease,box-shadow .15s ease}
   .promo-btn:hover{background:#e3fcef}
-  @media(max-width:640px){.promo{flex-direction:column;align-items:stretch;text-align:left}.promo-btn{width:100%;text-align:center}}
+  @media(max-width:640px){.promo{align-items:flex-start;text-align:left}.promo-btn{width:auto;text-align:center}}
   .host-panel,.invite-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px;margin:0 0 14px;text-align:left}
   .host-panel{border:2px solid #00875a}
   .host-panel h3,.invite-panel h3{margin:0 0 6px;font-size:15px;line-height:1.3}
