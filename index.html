@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>try{var _t=localStorage.getItem('boringdad-theme');if(_t==='light'||_t==='dark'){document.documentElement.setAttribute('data-theme',_t);}}catch(e){}</script>
 <link rel="icon" href="data:," />
 <title>Project BORINGDAD: Ryan's Christmas List 2026</title>
 <style>
@@ -42,6 +43,38 @@
       --game-bg:#123524; --game-bg-strong:#164b35; --game-text:#a7f0c5; --game-accent:#4bce97;
     }
   }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#f6f1e7; --surface:#fffdf8; --surface2:#efe8da; --surface3:#e0d7c2;
+    --text:#172b4d; --muted:#5e6c84; --faint:#8a8271;
+    --page-bg:radial-gradient(1100px 560px at 100% -40px, rgba(0,135,90,.07), transparent 60%),radial-gradient(950px 520px at -80px -40px, rgba(179,38,30,.055), transparent 60%),linear-gradient(180deg,#faf6ec 0%,#f3eddf 100%);
+    --header-bg:linear-gradient(90deg,#063a85 0%,#0a56c4 70%,#0b5cad 100%);
+    --card-highlight:rgba(255,255,255,.75);
+    --blue:#0052cc; --blue-soft:#deebff;
+    --green-soft:#e3fcef;
+    --border:#ddd3bd; --shadow:0 1px 3px rgba(80,60,20,.10),0 4px 12px rgba(80,60,20,.06);
+    --shadow-lg:0 10px 28px rgba(80,60,20,.16),0 2px 6px rgba(80,60,20,.08);
+    --header:#0747a6;
+    --col-bg:#f1ebdd;
+    --ask-bg:#ffe380; --ask-bg-strong:#ffc400; --ask-text:#172b4d;
+    --game-bg:#e3fcef; --game-bg-strong:#c8f0da; --game-text:#0b4f2e; --game-accent:#00875a;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#1d1a15; --surface:#26231d; --surface2:#2f2b23; --surface3:#453f32;
+    --text:#cfc9ba; --muted:#a79d89; --faint:#7e7663;
+    --page-bg:radial-gradient(1100px 560px at 100% -40px, rgba(24,140,90,.16), transparent 60%),radial-gradient(950px 520px at -80px -40px, rgba(150,44,54,.13), transparent 60%),linear-gradient(180deg,#201d17 0%,#171410 100%);
+    --header-bg:linear-gradient(90deg,#041e42 0%,#07315f 70%,#0a3a5c 100%);
+    --card-highlight:rgba(255,255,255,.06);
+    --blue:#579dff; --blue-soft:#1c2b41;
+    --green-soft:#164b35;
+    --border:#453f32; --shadow:0 1px 3px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.28);
+    --shadow-lg:0 12px 32px rgba(0,0,0,.55);
+    --header:#0a2a52;
+    --col-bg:#211e18;
+    --ask-bg:#ffc400; --ask-bg-strong:#ffe380; --ask-text:#172b4d;
+    --game-bg:#123524; --game-bg-strong:#164b35; --game-text:#a7f0c5; --game-accent:#4bce97;
+  }
   html,body{margin:0;padding:0;background:var(--page-bg);background-attachment:fixed;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
   .topbar{background-color:var(--header);background-image:radial-gradient(rgba(255,255,255,.30) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.5px),var(--header-bg);background-size:26px 26px,44px 44px,100% 100%;background-position:0 0,14px 10px,0 0;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;height:52px;position:sticky;top:0;z-index:20;border-bottom:3px solid #e3a008;box-shadow:0 2px 10px rgba(9,30,66,.25)}
@@ -50,6 +83,10 @@
   .logo span{background:#fff;color:#0747a6;font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.06em}
   .topsearch{margin-left:auto;display:flex;align-items:center;gap:10px}
   .avatar{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:0 0 auto;border:2px solid rgba(255,255,255,.35)}
+  .theme-toggle{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;line-height:1;white-space:nowrap;transition:background-color .15s ease}
+  .theme-toggle:hover{background:rgba(255,255,255,.26)}
+  .theme-toggle:focus-visible{outline:2px solid #ffc400;outline-offset:2px}
+  .theme-toggle svg{flex:0 0 auto;display:block}
   .wrap{max-width:1440px;margin:0 auto;padding:18px 16px 28px}
   .crumbs{font-size:12.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .proj{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
@@ -222,6 +259,7 @@
   <div class="grid" aria-hidden="true">▦</div>
   <div class="logo">Jira <span>BORINGDAD</span></div>
   <div class="topsearch">
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span></button>
     <span class="avatar" style="background:#d32f2f" title="Ryan Furton">RF</span>
   </div>
 </header>
@@ -928,6 +966,42 @@ document.getElementById('discText').addEventListener('keydown', function(e){
 document.getElementById('discName').addEventListener('change', function(){
   var n = discNameValue(); if (n) saveName(n);
 });
+
+/* Light / dark toggle: saved choice in localStorage wins, otherwise follow system */
+var SUN_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+var MOON_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function effectiveTheme(){
+  var t = document.documentElement.getAttribute('data-theme');
+  if (t === 'light' || t === 'dark') return t;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function updateThemeToggle(){
+  var btn = document.getElementById('themeToggle'); if (!btn) return;
+  if (effectiveTheme() === 'dark'){
+    btn.innerHTML = SUN_ICON + '<span>Light</span>';
+    btn.setAttribute('aria-label', 'Switch to light mode');
+    btn.title = 'Switch to light mode';
+  } else {
+    btn.innerHTML = MOON_ICON + '<span>Dark</span>';
+    btn.setAttribute('aria-label', 'Switch to dark mode');
+    btn.title = 'Switch to dark mode';
+  }
+}
+var themeToggleBtn = document.getElementById('themeToggle');
+if (themeToggleBtn){
+  themeToggleBtn.addEventListener('click', function(){
+    var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('boringdad-theme', next); } catch(e){}
+    updateThemeToggle();
+  });
+}
+if (window.matchMedia){
+  var themeMq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (themeMq.addEventListener) themeMq.addEventListener('change', updateThemeToggle);
+  else if (themeMq.addListener) themeMq.addListener(updateThemeToggle);
+}
+updateThemeToggle();
 
 render();
 loadState();
