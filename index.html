@@ -327,9 +327,9 @@
 
   <div class="kpis" aria-label="Progress summary">
     <div class="kpi">Days until Christmas: <strong id="kpiDays">0</strong></div>
-    <div class="kpi">Assigned: <strong id="kpiAssigned">0/9</strong></div>
-    <div class="kpi">Purchased: <strong id="kpiPurchased">0/9</strong></div>
-    <div class="kpi">Wrapped: <strong id="kpiWrapped">0/9</strong></div>
+    <div class="kpi">Assigned: <strong id="kpiAssigned">0/10</strong></div>
+    <div class="kpi">Purchased: <strong id="kpiPurchased">0/10</strong></div>
+    <div class="kpi">Wrapped: <strong id="kpiWrapped">0/10</strong></div>
   </div>
 
   <a class="game-banner" id="promoPlay" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/#family=09794d58d86a4e01803304b0844a1fc285803617bed9452a9e66a068a6a77c81" target="_blank" rel="noopener" aria-label="Play ChristmasScape — open the game in a new tab">
@@ -337,7 +337,7 @@
   </a>
 
   <div class="progress-wrap">
-    <span id="progressLabel">0 of 9 wrapped</span>
+    <span id="progressLabel">0 of 10 wrapped</span>
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
   </div>
 
@@ -510,7 +510,11 @@ var TICKETS = [
   { key:'RYAN-9', title:'Nice hoodie', spec:'Size XL • A nice one', status:'tobuy',
     url:'https://www.target.com/s?searchTerm=mens+hoodie',
     desc:'Hoodie. A nice one.',
-    criteria:['Size: XL','A nice one'], kv:[['Size / fit','XL'],['Color','Any']] }
+    criteria:['Size: XL','A nice one'], kv:[['Size / fit','XL'],['Color','Any']] },
+  { key:'RYAN-10', title:'The Pizza Bible by Tony Gemignani', spec:'Hardcover', status:'tobuy',
+    url:'https://www.amazon.com/s?k=the+pizza+bible+gemignani',
+    desc:'Pizza cookbook. Also for pizza.',
+    criteria:['The Pizza Bible by Tony Gemignani','Hardcover'], kv:[['Size / fit','Hardcover'],['Color','Any']] }
 ];
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyP7mAtOIGEVsbzxexzAJq_aoZOgfW1vEzjT1qhR1JQuGWf4XKjf08zfY_oEolr6ZVNoA/exec';
 var TITLE_TO_ID = {}; COLUMNS.forEach(function(c){ TITLE_TO_ID[c.title]=c.id; });
@@ -735,7 +739,7 @@ setInterval(function(){
     bannerEl.textContent = playOrder[bannerIdx];
     bannerEl.classList.remove('fading');
   }, 420);
-}, 15000);
+}, 5000);
 
 /* Live KPIs */
 var STAGE_ORDER = { tobuy:0, claimed:1, purchased:2, wrapped:3, opened:4 };
