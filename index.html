@@ -327,9 +327,9 @@
 
   <div class="kpis" aria-label="Progress summary">
     <div class="kpi">Days until Christmas: <strong id="kpiDays">0</strong></div>
-    <div class="kpi">Assigned: <strong id="kpiAssigned">0/7</strong></div>
-    <div class="kpi">Purchased: <strong id="kpiPurchased">0/7</strong></div>
-    <div class="kpi">Wrapped: <strong id="kpiWrapped">0/7</strong></div>
+    <div class="kpi">Assigned: <strong id="kpiAssigned">0/9</strong></div>
+    <div class="kpi">Purchased: <strong id="kpiPurchased">0/9</strong></div>
+    <div class="kpi">Wrapped: <strong id="kpiWrapped">0/9</strong></div>
   </div>
 
   <a class="game-banner" id="promoPlay" href="https://christmasscape-furton-2026.ryanfurton.chatgpt.site/#family=09794d58d86a4e01803304b0844a1fc285803617bed9452a9e66a068a6a77c81" target="_blank" rel="noopener" aria-label="Play ChristmasScape — open the game in a new tab">
@@ -337,7 +337,7 @@
   </a>
 
   <div class="progress-wrap">
-    <span id="progressLabel">0 of 7 wrapped</span>
+    <span id="progressLabel">0 of 9 wrapped</span>
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
   </div>
 
@@ -502,7 +502,15 @@ var TICKETS = [
   { key:'RYAN-7', title:'ChatGPT gift card', spec:'$15-$250 • Redeems for ChatGPT Plus on the web', status:'tobuy',
     url:'https://www.bestbuy.com/product/openai-chatgpt-50-gift-card-digital/JJG34P73VQ/sku/6688128?utm_source=meta&utm_medium=feed&fs=tov607',
     desc:'ChatGPT gift card. For ChatGPT.',
-    criteria:['ChatGPT gift card','Any amount in the $15-$250 range','Redeemable on the web for Plus'], kv:[['Size / fit','$15-$250'],['Color','Digital']] }
+    criteria:['ChatGPT gift card','Any amount in the $15-$250 range','Redeemable on the web for Plus'], kv:[['Size / fit','$15-$250'],['Color','Digital']] },
+  { key:'RYAN-8', title:'Baking Steel Original pizza steel', spec:'16 x 14 in • 1/4 in thick • For the oven', status:'tobuy',
+    url:'https://bakingsteel.com/blogs/recipes/best-baking-steel',
+    desc:'Pizza steel. For pizza.',
+    criteria:['Baking Steel Original pizza steel','16 x 14 in, 1/4 in thick'], kv:[['Size / fit','16 x 14 in, 1/4 in thick'],['Color','Any']] },
+  { key:'RYAN-9', title:'Nice hoodie', spec:'Size XL • A nice one', status:'tobuy',
+    url:'https://www.target.com/s?searchTerm=mens+hoodie',
+    desc:'Hoodie. A nice one.',
+    criteria:['Size: XL','A nice one'], kv:[['Size / fit','XL'],['Color','Any']] }
 ];
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyP7mAtOIGEVsbzxexzAJq_aoZOgfW1vEzjT1qhR1JQuGWf4XKjf08zfY_oEolr6ZVNoA/exec';
 var TITLE_TO_ID = {}; COLUMNS.forEach(function(c){ TITLE_TO_ID[c.title]=c.id; });
